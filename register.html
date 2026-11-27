@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Register | Your Soccer Academy</title>
+<meta name="description" content="Register a player.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8.5l5.6 4.1-2.1 6.6h-7l-2.1-6.6z" fill="currentColor"/><path d="M16 2v6.5M21.6 12.6l6.6-2.2M19.5 19.2l4 5.6M12.5 19.2l-4 5.6M10.4 12.6l-6.6-2.2" stroke="currentColor" stroke-width="2.2"/></svg></span><span>Your Soccer Academy</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main"><a href="index.html">Home</a><a href="academy.html">The Academy</a><a href="programs.html">Programs</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a class="btn btn-sm" href="register.html">Register</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="pagehead pitch"><div class="wrap"><p class="kicker">Registration</p><h1>Register a player</h1></div></section>
+<section class="sec"><div class="wrap reg">
+  <form class="form" id="reg" data-demo>
+    <div class="chosen" id="chosen" hidden>You are registering for <b id="chosen-name"></b></div>
+    <label>Program<select name="program" id="program" required><option value="">Choose a program</option><option value="mini-kickers">Mini Kickers (Ages 5 to 7)</option><option value="development-squad">Development Squad (Ages 8 to 11)</option><option value="elite-pathway">Elite Pathway (Ages 12 to 16)</option><option value="goalkeeper-clinic">Goalkeeper Clinic (Ages 9 to 16)</option><option value="holiday-camp">School Holiday Camp (Ages 6 to 14)</option></select></label>
+    <fieldset><legend>Player</legend>
+      <div class="two"><label>First name<input name="first" required></label><label>Last name<input name="last" required></label></div>
+      <div class="two"><label>Date of birth<input type="date" name="dob" required></label><label>Current club (optional)<input name="club"></label></div>
+    </fieldset>
+    <fieldset><legend>Parent or guardian</legend>
+      <label>Full name<input name="parent" required></label>
+      <div class="two"><label>Email<input type="email" name="pemail" required></label><label>Mobile<input type="tel" name="phone" required></label></div>
+    </fieldset>
+    <label>Medical conditions or allergies<textarea name="medical" rows="3" placeholder="Leave blank if none"></textarea></label>
+    <label class="check"><input type="checkbox" required> I agree to the academy terms and code of conduct</label>
+    <label class="check"><input type="checkbox"> Photos of my child may be used on the academy website and socials</label>
+    <button class="btn btn-lg" type="submit">Submit registration</button>
+    <div class="done" tabindex="-1"><h3>Registration received</h3><p id="done-text">We will email you a confirmation and payment details.</p></div>
+  </form>
+  <aside class="reg-side">
+    <h3>What happens next</h3>
+    <ol><li>You get a confirmation email.</li><li>We send payment details for the term.</li><li>Your coach emails the first session details.</li></ol>
+    <p>Questions? <a href="contact.html">Contact us</a></p>
+  </aside>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><a class="logo logo-foot" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8.5l5.6 4.1-2.1 6.6h-7l-2.1-6.6z" fill="currentColor"/><path d="M16 2v6.5M21.6 12.6l6.6-2.2M19.5 19.2l4 5.6M12.5 19.2l-4 5.6M10.4 12.6l-6.6-2.2" stroke="currentColor" stroke-width="2.2"/></svg></span><span>Your Soccer Academy</span></a>
+      <p>Junior football coaching for ages 5 to 16. Term programs, clinics and holiday camps.</p></div>
+    <div><h4>Programs</h4><a href="programs.html#mini-kickers">Mini Kickers</a><a href="programs.html#development-squad">Development Squad</a><a href="programs.html#elite-pathway">Elite Pathway</a><a href="programs.html#goalkeeper-clinic">Goalkeeper Clinic</a><a href="programs.html#holiday-camp">School Holiday Camp</a></div>
+    <div><h4>Academy</h4><a href="academy.html">About us</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div>
+    <div><h4>Training ground</h4><p>Training Ground Name<br>Street Address, Suburb<br>hello@youracademy.com.au<br>0400 000 000</p></div>
+  </div>
+  <div class="wrap legal">&copy; 2026 Your Soccer Academy</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
