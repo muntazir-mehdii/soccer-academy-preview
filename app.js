@@ -3,17 +3,23 @@
   var burger=document.querySelector(".burger"),nav=document.querySelector("nav.main");
   if(burger)burger.onclick=function(){var o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 
-  // register page: program comes from the button the parent clicked (?program=slug)
+  // register page: the program comes from the button the parent pressed (?program=slug)
   var sel=document.getElementById("program");
   if(sel){
-    var slug=new URLSearchParams(location.search).get("program");
-    var box=document.getElementById("chosen"),name=document.getElementById("chosen-name");
+    var bib=document.getElementById("side-bib"),num=document.getElementById("side-num"),svg=bib.closest("svg"),
+        nm=document.getElementById("side-name"),when=document.getElementById("side-when"),fee=document.getElementById("side-fee");
     function show(){
       var o=sel.options[sel.selectedIndex];
-      if(sel.value){name.textContent=o.textContent;box.hidden=false}else box.hidden=true;
+      if(!sel.value){bib.setAttribute("fill","#d9ded8");num.textContent="?";num.setAttribute("fill","#fff");
+        nm.textContent="Choose a program";when.textContent="Pick one from the list and its details show here.";fee.textContent="";return}
+      bib.setAttribute("fill",o.dataset.c);num.textContent=o.dataset.num;num.setAttribute("fill",o.dataset.ink);
+      nm.textContent=o.textContent.replace(/ \(.*\)$/,"");when.textContent=o.dataset.when;fee.textContent=o.dataset.fee;
+      svg.classList.remove("pop");void svg.offsetWidth;svg.classList.add("pop");
+      setTimeout(function(){svg.classList.remove("pop")},400);
     }
-    if(slug&&sel.querySelector('option[value="'+slug.replace(/[^a-z-]/g,"")+'"]'))sel.value=slug;
-    show();sel.onchange=show;
+    var slug=(new URLSearchParams(location.search).get("program")||"").replace(/[^a-z-]/g,"");
+    if(slug&&sel.querySelector('option[value="'+slug+'"]'))sel.value=slug;
+    show();sel.addEventListener("change",show);
   }
 
   // demo forms: nothing is sent anywhere
@@ -21,19 +27,12 @@
     f.addEventListener("submit",function(e){
       e.preventDefault();
       if(f.id==="reg"){
-        var first=f.first.value.trim(),o=sel.options[sel.selectedIndex].textContent;
-        document.getElementById("done-text").textContent=first+" is registered for "+o+". We will email "+f.pemail.value.trim()+" a confirmation and payment details.";
+        var o=sel.options[sel.selectedIndex].textContent.replace(/ \(.*\)$/,"");
+        document.getElementById("done-text").textContent=f.first.value.trim()+" is registered for "+o+". We will email "+f.pemail.value.trim()+" a confirmation and payment details.";
       }
       f.classList.add("sent");
       var d=f.querySelector(".done");if(d)d.focus();
+      window.scrollTo({top:f.getBoundingClientRect().top+scrollY-120,behavior:"smooth"});
     });
   });
-
-  // gentle reveal
-  var els=document.querySelectorAll(".card,.prog,.coach,.three>div,.ticks li");
-  els.forEach(function(el){el.classList.add("reveal")});
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.1});
-    els.forEach(function(el){io.observe(el)});
-  }else els.forEach(function(el){el.classList.add("in")});
 })();

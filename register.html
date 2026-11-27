@@ -7,55 +7,58 @@
 <title>Register | Your Soccer Academy</title>
 <meta name="description" content="Register a player.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8.5l5.6 4.1-2.1 6.6h-7l-2.1-6.6z" fill="currentColor"/><path d="M16 2v6.5M21.6 12.6l6.6-2.2M19.5 19.2l4 5.6M12.5 19.2l-4 5.6M10.4 12.6l-6.6-2.2" stroke="currentColor" stroke-width="2.2"/></svg></span><span>Your Soccer Academy</span></a>
-    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="main"><a href="index.html">Home</a><a href="academy.html">The Academy</a><a href="programs.html">Programs</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a class="btn btn-sm" href="register.html">Register</a></nav>
+    <a class="logo" href="index.html"><span class="crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 38 7v15c0 11-8 19-18 23C10 41 2 33 2 22V7z" fill="#10223f"/><path d="M20 4.5 35 9.6V22c0 9-6.4 15.7-15 19.4C11.4 37.7 5 31 5 22V9.6z" fill="none" stroke="#e23b2e" stroke-width="2"/><circle cx="20" cy="21" r="8.2" fill="#fff"/><path d="M20 15.6l3.7 2.7-1.4 4.4h-4.6l-1.4-4.4z" fill="#10223f"/></svg></span><span class="logo-text">Your Soccer Academy</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main"><a href="index.html">Home</a><a href="academy.html">Academy</a><a href="programs.html">Programs</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a class="btn btn-red" href="register.html">Register</a></nav>
   </div>
 </header>
-<main>
+<main id="main">
 
-<section class="pagehead pitch"><div class="wrap"><p class="kicker">Registration</p><h1>Register a player</h1></div></section>
-<section class="sec"><div class="wrap reg">
+<section class="pagehead pagehead-plain"><div class="wrap"><h1>Register a player</h1></div></section>
+<section class="sec sec-tight"><div class="wrap reg">
   <form class="form" id="reg" data-demo>
-    <div class="chosen" id="chosen" hidden>You are registering for <b id="chosen-name"></b></div>
-    <label>Program<select name="program" id="program" required><option value="">Choose a program</option><option value="mini-kickers">Mini Kickers (Ages 5 to 7)</option><option value="development-squad">Development Squad (Ages 8 to 11)</option><option value="elite-pathway">Elite Pathway (Ages 12 to 16)</option><option value="goalkeeper-clinic">Goalkeeper Clinic (Ages 9 to 16)</option><option value="holiday-camp">School Holiday Camp (Ages 6 to 14)</option></select></label>
+    <label>Program<select name="program" id="program" required><option value="">Choose a program</option><option value="mini-kickers" data-c="#2f9be0" data-ink="#fff" data-num="5–7" data-when="Saturdays, 9:00 to 10:00am" data-fee="$150 a term">Mini Kickers (Ages 5 to 7)</option><option value="development-squad" data-c="#ff7a1a" data-ink="#1b1206" data-num="8–11" data-when="Tue and Thu, 4:30 to 6:00pm" data-fee="$260 a term">Development Squad (Ages 8 to 11)</option><option value="elite-pathway" data-c="#e23b2e" data-ink="#fff" data-num="12–16" data-when="Mon, Wed and Fri, 5:00 to 6:30pm" data-fee="$390 a term">Elite Pathway (Ages 12 to 16)</option><option value="goalkeeper-clinic" data-c="#b9dc3c" data-ink="#14210a" data-num="GK" data-when="Sundays, 10:00 to 11:30am" data-fee="$180 a block">Goalkeeper Clinic (Ages 9 to 16)</option><option value="holiday-camp" data-c="#f25ca2" data-ink="#2a0718" data-num="6–14" data-when="Mon to Thu, 9:00am to 3:00pm" data-fee="$220 a camp">School Holiday Camp (Ages 6 to 14)</option></select></label>
     <fieldset><legend>Player</legend>
       <div class="two"><label>First name<input name="first" required></label><label>Last name<input name="last" required></label></div>
       <div class="two"><label>Date of birth<input type="date" name="dob" required></label><label>Current club (optional)<input name="club"></label></div>
     </fieldset>
     <fieldset><legend>Parent or guardian</legend>
-      <label>Full name<input name="parent" required></label>
-      <div class="two"><label>Email<input type="email" name="pemail" required></label><label>Mobile<input type="tel" name="phone" required></label></div>
+      <label>Full name<input name="parent" autocomplete="name" required></label>
+      <div class="two"><label>Email<input type="email" name="pemail" autocomplete="email" required></label><label>Mobile<input type="tel" name="phone" autocomplete="tel" required></label></div>
     </fieldset>
     <label>Medical conditions or allergies<textarea name="medical" rows="3" placeholder="Leave blank if none"></textarea></label>
-    <label class="check"><input type="checkbox" required> I agree to the academy terms and code of conduct</label>
-    <label class="check"><input type="checkbox"> Photos of my child may be used on the academy website and socials</label>
-    <button class="btn btn-lg" type="submit">Submit registration</button>
-    <div class="done" tabindex="-1"><h3>Registration received</h3><p id="done-text">We will email you a confirmation and payment details.</p></div>
+    <label class="check"><input type="checkbox" required><span>I agree to the academy terms and code of conduct</span></label>
+    <label class="check"><input type="checkbox"><span>Photos of my child may be used on the academy website and socials</span></label>
+    <button class="btn btn-red btn-lg" type="submit">Submit registration</button>
+    <div class="done" tabindex="-1"><h2>Registration received</h2><p id="done-text">We will email you a confirmation and payment details.</p></div>
   </form>
-  <aside class="reg-side">
+  <aside class="reg-side" id="side">
+    <svg class="bib bib-side" viewBox="0 0 200 240" aria-hidden="true"><path id="side-bib" d="M40 8H76C83 42 117 42 124 8H160C162 55 172 86 188 100V232H12V100C28 86 38 55 40 8Z" fill="#d9ded8"/><text id="side-num" x="100" y="168" text-anchor="middle" fill="#fff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="66">?</text></svg>
+    <h2 id="side-name">Choose a program</h2>
+    <p id="side-when">Pick one from the list and its details show here.</p>
+    <p id="side-fee" class="fee"></p>
     <h3>What happens next</h3>
     <ol><li>You get a confirmation email.</li><li>We send payment details for the term.</li><li>Your coach emails the first session details.</li></ol>
-    <p>Questions? <a href="contact.html">Contact us</a></p>
   </aside>
 </div></section>
 
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div><a class="logo logo-foot" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8.5l5.6 4.1-2.1 6.6h-7l-2.1-6.6z" fill="currentColor"/><path d="M16 2v6.5M21.6 12.6l6.6-2.2M19.5 19.2l4 5.6M12.5 19.2l-4 5.6M10.4 12.6l-6.6-2.2" stroke="currentColor" stroke-width="2.2"/></svg></span><span>Your Soccer Academy</span></a>
-      <p>Junior football coaching for ages 5 to 16. Term programs, clinics and holiday camps.</p></div>
-    <div><h4>Programs</h4><a href="programs.html#mini-kickers">Mini Kickers</a><a href="programs.html#development-squad">Development Squad</a><a href="programs.html#elite-pathway">Elite Pathway</a><a href="programs.html#goalkeeper-clinic">Goalkeeper Clinic</a><a href="programs.html#holiday-camp">School Holiday Camp</a></div>
-    <div><h4>Academy</h4><a href="academy.html">About us</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div>
-    <div><h4>Training ground</h4><p>Training Ground Name<br>Street Address, Suburb<br>hello@youracademy.com.au<br>0400 000 000</p></div>
+    <div class="foot-brand"><a class="logo logo-foot" href="index.html"><span class="crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 38 7v15c0 11-8 19-18 23C10 41 2 33 2 22V7z" fill="#10223f"/><path d="M20 4.5 35 9.6V22c0 9-6.4 15.7-15 19.4C11.4 37.7 5 31 5 22V9.6z" fill="none" stroke="#e23b2e" stroke-width="2"/><circle cx="20" cy="21" r="8.2" fill="#fff"/><path d="M20 15.6l3.7 2.7-1.4 4.4h-4.6l-1.4-4.4z" fill="#10223f"/></svg></span><span class="logo-text">Your Soccer Academy</span></a>
+      <p>Junior football coaching for ages 5 to 16. Term programs, a keeper clinic and school holiday camps.</p></div>
+    <div><h3>Programs</h3><a href="programs.html#mini-kickers">Mini Kickers</a><a href="programs.html#development-squad">Development Squad</a><a href="programs.html#elite-pathway">Elite Pathway</a><a href="programs.html#goalkeeper-clinic">Goalkeeper Clinic</a><a href="programs.html#holiday-camp">School Holiday Camp</a></div>
+    <div><h3>Academy</h3><a href="academy.html">How we coach</a><a href="staff.html">Coaches</a><a href="contact.html">Contact</a><a href="register.html">Register a player</a></div>
+    <div><h3>Training ground</h3><p>Training Ground Name<br>Street Address, Suburb</p><p><a href="mailto:hello@youracademy.com.au">hello@youracademy.com.au</a><a href="tel:0400000000">0400 000 000</a></p></div>
   </div>
-  <div class="wrap legal">&copy; 2026 Your Soccer Academy</div>
+  <div class="wrap legal"><span>&copy; 2027 Your Soccer Academy</span><span>Photos: Unsplash</span></div>
 </footer>
 <script src="app.js"></script>
 </body>
